@@ -20,8 +20,7 @@ The heart of the system. It manages a collection of objects using a `ConcurrentL
 
 * **Acquisition**: Threads can call `acquire()` to get an object. If the pool is empty, the thread waits until an object is released.
 * **Release**: Objects are returned via `release(T obj)`, which notifies waiting threads.
-* 
-**Dynamic Growth**: Uses reflection (`clonePrototype`) to instantiate new objects based on a provided prototype if the pool needs to expand.
+* **Dynamic Growth**: Uses reflection (`clonePrototype`) to instantiate new objects based on a provided prototype if the pool needs to expand.
 
 
 
