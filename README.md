@@ -4,7 +4,7 @@ This project provides a robust, thread-safe implementation of the **Object Pool*
 
 ---
 
-### ## Project Structure
+### Project Structure
 
 * **Core Logic**: Located in the `src` folder, containing the pool implementation and computation logic.
 * **Tests**: Located in the `test` folder, featuring functional and performance benchmarks.
@@ -12,9 +12,9 @@ This project provides a robust, thread-safe implementation of the **Object Pool*
 
 ---
 
-### ## Key Components
+### Key Components
 
-### 1. ObjectPool
+## 1. ObjectPool
 
 The heart of the system. It manages a collection of objects using a `ConcurrentLinkedQueue`.
 
@@ -22,23 +22,21 @@ The heart of the system. It manages a collection of objects using a `ConcurrentL
 * **Release**: Objects are returned via `release(T obj)`, which notifies waiting threads.
 * **Dynamic Growth**: Uses reflection (`clonePrototype`) to instantiate new objects based on a provided prototype if the pool needs to expand.
 
-
-
-### 2. Computation Interface
+## 2. Computation Interface
 
 Defines the lifecycle of a task:
 
 * `configure(String configuration)`: Sets the specific parameters for the task.
 * `compute()`: Executes the logic.
 
-### 3. Execution Model
+## 3. Execution Model
 
 * **`ComputationThread`**: A `Runnable` that encapsulates the acquire-configure-compute-release cycle. It ensures objects are returned even if interrupted.
 * **`Job`**: A coordinator that spawns multiple threads to handle lists of configurations.
 
 ---
 
-### ## Getting Started
+### Getting Started
 
 #### Prerequisites
 
@@ -58,7 +56,7 @@ jobA.execute(List.of("Config1", "Config2"));
 
 ---
 
-### ## Testing
+### Testing
 
 #### Functional Tests
 
@@ -73,7 +71,7 @@ The `PerformanceTests` class measures the time taken to process 100 tasks using 
 
 ---
 
-### ## Implementation Details
+### Implementation Details
 
 *  **Thread Safety**: All pool operations are synchronized using an internal `lock` object.
 
